@@ -12,7 +12,7 @@ TARGET_COLUMN_IDX = 0  # adjust if needed
 
 # IMPORTANT: set this to the exact order you trained with
 FEATURE_NAMES: List[str] = [
-    'temperature_2m', 'relative_humidity_2m', 'surface_pressure', 'wind_speed_10m', 'precipitation', 'year', 'time'
+     'temperature_2m', 'relative_humidity_2m', 'surface_pressure', 'wind_speed_10m', 'precipitation', 'year', 'time', 'latitude', 'longitude'
 ]
 
 

@@ -1,5 +1,5 @@
 """
-URL configuration for bostonWeather project.
+URL configuration for eastCoastWeather project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/4.2/topics/http/urls/
@@ -26,6 +26,7 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='forecast_index'),
+    path("get-location/", views.process_input, name="get_location"),
     # If you keep your JSON endpoint too:
     # path('predict/', views.predict, name='forecast_predict'),
 ]

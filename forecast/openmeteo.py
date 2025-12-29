@@ -22,8 +22,8 @@ def fetch_openmeteo_hourly(lat, lon, hours=200, timezone_str="UTC") -> pd.DataFr
     time_now = datetime.now().strftime("%Y-%m-%d")
     url = "https://archive-api.open-meteo.com/v1/archive"
     params = {
-        "latitude": 42.3601,
-        "longitude": -71.0588,
+        "latitude": lat,
+        "longitude": lon,
         "start_date": time_before,
         "end_date": time_now,
         "hourly": ["temperature_2m", "relative_humidity_2m", "surface_pressure", "wind_speed_10m", "precipitation"],
@@ -49,11 +49,15 @@ def fetch_openmeteo_hourly(lat, lon, hours=200, timezone_str="UTC") -> pd.DataFr
         inclusive="left"
     )}
 
+
     hourly_data["temperature_2m"] = hourly_temperature_2m
     hourly_data["relative_humidity_2m"] = hourly_relative_humidity_2m
     hourly_data["surface_pressure"] = hourly_surface_pressure
     hourly_data["wind_speed_10m"] = hourly_wind_speed_80m
     hourly_data["precipitation"] = hourly_precipitation
+    hourly_data["latitude"] = response.Latitude()
+    hourly_data["longitude"] = response.Longitude()
+
 
     df_hourly = pd.DataFrame(data=hourly_data)
     print(df_hourly)

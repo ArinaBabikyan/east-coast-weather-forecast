@@ -1,5 +1,5 @@
-
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -7,7 +7,7 @@
   <title>24-hour Temperature Forecast</title>
   <style>
     body {
-      margin: 0; padding: 2rem; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      margin: 0; height: 100%; overflow: hidden; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
       background: #ffffff; color: #111827;
     }
     .card {
@@ -25,9 +25,23 @@
       background: #fee2e2; border: 1px solid #fca5a5; color: #b91c1c;
       white-space: pre-wrap;
     }
+    #background-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      object-fit: cover; /* better than contain for full background */
+    }
   </style>
+
 </head>
 <body>
+  <video autoplay muted loop playsinline id="background-video">
+    <source src="{% static 'rain_fixed.mp4' %}" type="video/mp4">
+  </video>
+
   <div class="card">
     <h1>24-hour Temperature Forecast</h1>
     <p>Model output (t+24h) using recent Open‑Meteo hourly data.</p>
@@ -36,7 +50,18 @@
       <div class="error">{{ error }}</div>
     {% else %}
       <div class="prediction">
-        Location: {{ latitude }}, {{ longitude }} &middot; Timezone: {{ timezone }}<br>
+        Enter Location: <br>
+        <form action="{% url 'get_location' %}" method="post">
+          {% csrf_token %}
+          <label for="latitude">Latitude:</label>
+          <input type="text" id="latitude" name="latitude">
+          <br>
+          <label for="longitude">Longitude:</label>
+          <input type="text" id="longitude" name="longitude">
+          <br>
+          <button type="submit">Submit</button>
+        </form>
+
         Forecast horizon: {{ forecast_horizon_hours }}h<br>
         <strong>Prediction:</strong> {{ prediction|floatformat:2 }} {{ units }}
       </div>

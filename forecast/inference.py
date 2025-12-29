@@ -49,4 +49,5 @@ def predict_next_24h_from_latest_window(X_latest_window: np.ndarray) -> float:
         pred_scaled = model(X_tensor).cpu().numpy()  # (1, 1)
     scaler_y = scalers['y']
     pred = scaler_y.inverse_transform(pred_scaled)  # (1, 1)
+    print(pred)
     return float(pred[0, 0])

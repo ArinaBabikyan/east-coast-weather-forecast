@@ -1,11 +1,13 @@
 {
-  "input_size": 7,
+  "input_size": 9,
   "feature_names": [
     "temperature_2m",
     "relative_humidity_2m",
     "surface_pressure",
     "wind_speed_10m",
     "precipitation",
+    "latitude",
+    "longitude",
     "year",
     "time"
   ],
