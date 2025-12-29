@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/bostonWeather.iml" filepath="$PROJECT_DIR$/.idea/bostonWeather.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../PycharmProjects/eastCoastWeatherPredictor/.idea/eastCoastWeatherPredictor.iml" filepath="$PROJECT_DIR$/../PycharmProjects/eastCoastWeatherPredictor/.idea/eastCoastWeatherPredictor.iml" />
     </modules>
   </component>
 </project>
